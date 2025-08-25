@@ -1,0 +1,10 @@
+.timeslot-card {
+  background: linear-gradient(135deg,#e0f7fa,#fce4ec);
+  padding:16px; border-radius:12px; max-width:520px;
+}
+.timeslot-card h3 { margin-top:0; color:#4a148c; }
+.timeslot-form { display:flex; flex-direction:column; gap:8px; }
+.timeslot-form label { font-weight:600; text-align:left; color:#243b55; }
+.timeslot-form select { padding:10px; border-radius:8px; border:1px solid #c3d9ff; }
+.timeslot-form button { margin-top:8px; }
+ 

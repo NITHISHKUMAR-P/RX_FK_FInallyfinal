@@ -1,0 +1,47 @@
+:root{
+  --brand1:#6a11cb;
+  --brand2:#2575fc;
+  --accent:#ff9800;
+  --ok:#00c853;
+  --danger:#ef476f;
+  --dark:#1c2230;
+  --muted:#7b8aa1;
+  --bg:#f6f8ff;
+}
+ 
+*{ box-sizing:border-box; }
+html, body, #root { height: 100%; }
+body { margin:0; background: var(--bg); font-family: "Segoe UI", Roboto, Arial, sans-serif; color:#1f2a44; }
+ 
+.app-shell { min-height: 100%; display:flex; flex-direction:column; }
+ 
+/* Navbar */
+.nav {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 18px; background:linear-gradient(135deg,var(--brand1),var(--brand2));
+  color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+.brand{ font-weight:900; letter-spacing:.5px; font-size:22px; }
+.brand span{ color:#ffd400; }
+.nav-links a{ color:#fff; text-decoration:none; margin-left:16px; font-weight:600; opacity:.9; }
+.nav-links a:hover{ opacity:1; }
+.nav-links .active{ border-bottom:2px solid #ffd400; padding-bottom:2px; }
+ 
+/* Utilities */
+.container { max-width: 1160px; margin: 0 auto; padding: 18px; }
+.card {
+  background:#fff; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.08);
+  padding:18px; margin-bottom:18px;
+}
+ 
+/* Buttons */
+.btn { border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; }
+.btn.primary { background:linear-gradient(135deg,#ffc107,#ff9800); color:#2b2b2b; }
+.btn.ok { background: var(--ok); color:#fff; }
+.btn.danger { background: var(--danger); color:#fff; }
+.btn.muted { background: #e9eefc; color:#1f2a44; }
+ 
+/* Forms global */
+input, select, textarea { font: inherit; }
+label { font-weight:700; margin-bottom:6px; display:block; color:#27324a; }
+ 
