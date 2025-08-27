@@ -1,0 +1,83 @@
+body {
+  background-color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ 
+.form-box {
+  padding: 1em;
+  text-align: center;
+}
+ 
+.step-sub {
+  color: #043d32;
+  font-size: 2em;
+  font-weight: bold;
+  margin-top: 2em;
+  animation: fadeInDown 1s ease-in-out;
+  font-family: serif;
+}
+ 
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+.role-circles {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 3em 0;
+}
+ 
+.role-circle {
+  background: linear-gradient(135deg, #47cfcd, #0077cc);
+  color: #fff;
+  border-radius: 26px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.17);
+  width: 200px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3em;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #ffffff;
+}
+ 
+.role-circle:hover {
+  transform: translateY(-6px) scale(1.07);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+ 
+.role-icon {
+  font-size: 4em;
+  margin-bottom: 0.5em;
+  animation: popIn 0.6s ease;
+}
+ 
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+ 
+.role-label {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: 0.5em;
+}
+ 
+ 

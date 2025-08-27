@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Sidebar from "../../components/Sidebar.jsx";
 import { demoProducts, demoTimeSlots } from "../../data/demoData";
-import "../../styles/Dashboard.css";
 import "../../styles/TimeSlot.css";
+import "../../styles/Dashboard.css";
 
-// TimeSlotSelector Component
 function TimeSlotSelector({ onBook }) {
   const years = [2025, 2026, 2027];
   const months = [
@@ -74,13 +72,13 @@ function TimeSlotSelector({ onBook }) {
   );
 }
 
-// Main UserDashboard Component
 export default function UserDashboard() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState("profile");
   const [products] = useState(demoProducts);
   const [timeslots] = useState(demoTimeSlots);
   const [booked, setBooked] = useState([]);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const logout = () => navigate("/login");
 
@@ -93,84 +91,106 @@ export default function UserDashboard() {
   const purchaseProduct = (p) => {
     alert(`Requested purchase of ${p.name} (mock).`);
   };
+
   return (
     <div className="dashboard-root">
-      <Sidebar role="user" selected={selected} onSelect={setSelected} onLogout={logout} />
-      <div className="dashboard-main">
-        <h1>User Dashboard</h1>
+      <header className="dashboard-header">
+        {/* Optional header content */}
+      </header>
 
-        {selected === "profile" && (
-          <div className="panel">
-            <h3>My Profile</h3>
-            <div className="profile-box">
-              <p><strong>Name:</strong> Demo User</p>
-              <p><strong>Card No:</strong> RC1234</p>
-              <p><strong>Mobile:</strong> 9876543210</p>
+      <div className="dashboard-body">
+        <button className="toggle-button outside" onClick={() => setSidebarOpen(!sidebarOpen)}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <aside className={`sidebar ${sidebarOpen ? "open" : "closed"}`}>
+          {sidebarOpen && (
+            <>
+              <button onClick={() => setSelected("profile")}>My Profile</button>
+              <button onClick={() => setSelected("timeslot")}>Time Slot</button>
+              <button onClick={() => setSelected("products")}>Products</button>
+              <button onClick={() => setSelected("confirmation")}>Confirmation</button>
+              <button onClick={logout}>Logout</button>
+            </>
+          )}
+        </aside>
+
+        <main className="dashboard-main">
+          {selected === "profile" && (
+            <div className="panel">
+              <h3>Welcome, Harsha!</h3>
+              <div className="profile-box">
+                <p>This is your profile dashboard. Use the sidebar to navigate.</p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {selected === "timeslot" && (
-          <div className="panel">
-            <TimeSlotSelector onBook={bookSlot} />
-            <h4 style={{ marginTop: 16 }}>Existing Slots</h4>
-            <ul>
-              {timeslots.map(ts => (
-                <li key={ts.id}>
-                  {ts.year} {ts.month} {ts.date} ({ts.start} - {ts.end})
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          {selected === "timeslot" && <TimeSlotSelector onBook={bookSlot} />}
 
-        {selected === "products" && (
-          <div className="panel">
-            <h3>Products</h3>
-            <table className="simple-table">
-              <thead>
-                <tr><th>Product</th><th>Total Kg</th><th>Available</th><th>Action</th></tr>
-              </thead>
-              <tbody>
-                {products.map(p => (
-                  <tr key={p.id}>
-                    <td>{p.name}</td>
-                    <td>{p.totalKg}</td>
-                    <td>{p.availableKg}</td>
-                    <td>
-                      <button className="btn-primary" onClick={() => purchaseProduct(p)}>Purchase</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {selected === "confirmation" && (
-          <div className="panel">
-            <h3>Booked Slots</h3>
-            {booked.length === 0 ? (
-              <p>No bookings yet.</p>
-            ) : (
+          {selected === "products" && (
+            <div className="panel">
+              <h3>Available Products</h3>
               <table className="simple-table">
                 <thead>
-                  <tr><th>Date</th><th>Time</th><th>Status</th></tr>
+                  <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                  </tr>
                 </thead>
                 <tbody>
-                  {booked.map(b => (
-                    <tr key={b.id}>
-                      <td>{b.year}-{b.month}-{b.date}</td>
-                      <td>{b.start} - {b.end}</td>
-                      <td>Confirmed</td>
+                  {products.map(p => (
+                    <tr key={p.id}>
+                      <td>{p.name}</td>
+                      <td>{p.quantity}</td>
+                      <td>
+                        <button className="btn-primary" onClick={() => purchaseProduct(p)}>
+                          Request
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+
+          {selected === "confirmation" && (
+            <div className="panel">
+              <h3>Booked Time Slots</h3>
+              {booked.length === 0 ? (
+                <p>No slots booked yet.</p>
+              ) : (
+                <table className="simple-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Start</th>
+                      <th>End</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {booked.map(slot => (
+                      <tr key={slot.id}>
+                        <td>{`${slot.date} ${slot.month} ${slot.year}`}</td>
+                        <td>{slot.start}</td>
+                        <td>{slot.end}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+        </main>
       </div>
+
+      <footer className="govt-footer">
+        <p>© 2025 Government of Tamil Nadu - Department of Civil Supplies</p>
+        <p>Helpline: 1967 | Email: support@tnpds.gov.in</p>
+      </footer>
     </div>
   );
 }
